@@ -3,28 +3,28 @@ import pdfplumber
 import streamlit as st
 from groq import Groq
 
-# Page layout configuration
+# Set page configuration
 st.set_page_config(page_title="Syllabus Modernizer", page_icon="📚", layout="wide")
 
 st.title("📚 Syllabus Modernizer AI Agent")
-st.write("Upload a university syllabus PDF to generate a modern industry-aligned curriculum bridge.")
+st.write("Upload a university syllabus PDF to instantly convert theoretical concepts into modern, industry-aligned skill sets.")
 
-# Sidebar for configuration
+# Sidebar setup for configuration
 st.sidebar.header("🔑 Configuration")
 
-# Retrieves key from Space Secrets if set, otherwise prompts user
+# Automatically check for API key in Streamlit Secrets or prompt the user
 api_key = os.environ.get("GROQ_API_KEY")
 
 if not api_key:
     api_key = st.sidebar.text_input(
         "Enter Groq API Key:", 
         type="password", 
-        help="Get a free key from console.groq.com"
+        help="Get a free API key at console.groq.com"
     )
 
 uploaded_file = st.file_uploader("Upload Syllabus PDF", type=["pdf"])
 
-# Sample test text to allow instant testing without a PDF
+# Built-in sample text for easy demo testing
 sample_syllabus = """
 Course: CS601 Natural Language Processing
 Module 1: Rule-based parsing and regular expressions.
@@ -38,7 +38,7 @@ use_sample = st.checkbox("Or test with sample syllabus text instead")
 
 if uploaded_file or use_sample:
     if not api_key:
-        st.warning("👈 Please enter your Groq API key to process the syllabus.")
+        st.warning("👈 Please enter your Groq API key in the sidebar to proceed.")
     else:
         client = Groq(api_key=api_key)
         extracted_text = ""
@@ -47,19 +47,19 @@ if uploaded_file or use_sample:
             extracted_text = sample_syllabus
             st.info("Using built-in sample syllabus text.")
         else:
-            with st.spinner("Extracting PDF contents..."):
+            with st.spinner("Extracting text from PDF..."):
                 with pdfplumber.open(uploaded_file) as pdf:
                     for page in pdf.pages:
                         text = page.extract_text()
                         if text:
                             extracted_text += text + "\n"
-            st.success("PDF extracted successfully!")
+            st.success("PDF contents extracted successfully!")
 
         with st.expander("Preview Extracted Text"):
             st.text(extracted_text[:1500] + ("..." if len(extracted_text) > 1500 else ""))
 
         if st.button("🚀 Generate Shadow Syllabus Bridge", type="primary"):
-            with st.spinner("Analyzing curriculum gaps using Llama 3.1..."):
+            with st.spinner("Analyzing curriculum with Groq..."):
                 prompt = f"""
                 You are an expert Computer Science Curriculum Designer and Industry Advisor.
                 Analyze the following university syllabus text and generate a Markdown table called 'Shadow Syllabus Bridge'.
@@ -75,9 +75,10 @@ if uploaded_file or use_sample:
                 """
 
                 try:
+                    # Model specified using reliable production identifier
                     response = client.chat.completions.create(
                         messages=[{"role": "user", "content": prompt}],
-                        model="llama-3.1-8b-instant"
+                        model="llama-3.3-70b-versatile"
                     )
 
                     st.markdown("### 📊 Shadow Syllabus Bridge Results")
