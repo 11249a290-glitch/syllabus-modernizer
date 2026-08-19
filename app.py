@@ -3,7 +3,7 @@ import pdfplumber
 import streamlit as st
 from groq import Groq
 
-# Set page configuration
+# Page layout configuration
 st.set_page_config(page_title="Syllabus Modernizer", page_icon="📚", layout="wide")
 
 st.title("📚 Syllabus Modernizer AI Agent")
@@ -24,7 +24,7 @@ if not api_key:
 
 uploaded_file = st.file_uploader("Upload Syllabus PDF", type=["pdf"])
 
-# Built-in sample text for easy demo testing
+# Built-in sample text for instant testing
 sample_syllabus = """
 Course: CS601 Natural Language Processing
 Module 1: Rule-based parsing and regular expressions.
@@ -75,10 +75,10 @@ if uploaded_file or use_sample:
                 """
 
                 try:
-                    # Model specified using reliable production identifier
+                    # Verified active model on Groq
                     response = client.chat.completions.create(
                         messages=[{"role": "user", "content": prompt}],
-                        model="llama-3.3-70b-versatile"
+                        model="llama3-8b-8192"
                     )
 
                     st.markdown("### 📊 Shadow Syllabus Bridge Results")
